@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roar Ranger — R Sound Adventure!</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Arrr Matey!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --yellow: #FFD93D;
@@ -15,7 +15,7 @@
     --bg: #1a1a2e;
     --card: #1e2a4a;
     --text: #f0f0f0;
-    --text-muted: #8899bb;
+    --muted: #8899bb;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
@@ -23,145 +23,141 @@
   .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0;
     background: radial-gradient(ellipse at 20% 50%, rgba(77,150,255,0.05) 0%, transparent 60%),
                 radial-gradient(ellipse at 80% 20%, rgba(199,125,255,0.05) 0%, transparent 60%); }
-  .stars::before { content: ''; position: absolute; inset: 0;
+  .stars::before { content:''; position:absolute; inset:0; opacity:0.6;
     background-image:
       radial-gradient(1px 1px at 10% 15%, white 0%, transparent 100%),
       radial-gradient(1px 1px at 30% 60%, white 0%, transparent 100%),
-      radial-gradient(1px 1px at 50% 25%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 25%, white 0%, transparent 100%),
       radial-gradient(1px 1px at 70% 75%, white 0%, transparent 100%),
       radial-gradient(1.5px 1.5px at 15% 85%, rgba(255,255,255,0.8) 0%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 60% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 65% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
       radial-gradient(1px 1px at 90% 90%, white 0%, transparent 100%),
-      radial-gradient(1px 1px at 40% 45%, rgba(255,255,255,0.6) 0%, transparent 100%);
-    opacity: 0.7; }
+      radial-gradient(1px 1px at 42% 48%, rgba(255,255,255,0.6) 0%, transparent 100%); }
 
-  .app { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 20px; }
+  .app { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 16px 16px 32px; }
 
-  header { text-align: center; padding: 24px 0 12px; }
-  .logo { font-family: 'Fredoka One', cursive; font-size: 2.8rem;
+  /* ── Header ── */
+  header { text-align: center; padding: 20px 0 10px; }
+  .logo { font-family: 'Fredoka One', cursive; font-size: 2.6rem;
     background: linear-gradient(135deg, var(--yellow) 0%, #ff9a3c 50%, var(--red) 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 2px 12px rgba(255,180,60,0.35)); letter-spacing: 1px; }
-  .tagline { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+    filter: drop-shadow(0 2px 10px rgba(255,180,60,0.4)); letter-spacing: 1px; }
+  .tagline { font-size: 0.85rem; color: var(--muted); margin-top: 3px; font-weight: 700; }
 
+  /* ── Score bar ── */
   .score-bar { display: flex; align-items: center; justify-content: space-between;
-    background: var(--card); border-radius: 16px; padding: 12px 20px;
-    margin: 14px 0; border: 1.5px solid rgba(255,255,255,0.06); gap: 12px; }
+    background: var(--card); border-radius: 14px; padding: 10px 16px;
+    margin: 12px 0; border: 1.5px solid rgba(255,255,255,0.06); gap: 10px; }
   .score-item { text-align: center; flex-shrink: 0; }
-  .score-label { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
-  .score-val { font-family: 'Fredoka One', cursive; font-size: 1.5rem; color: var(--yellow); }
+  .score-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1px; }
+  .score-val { font-family: 'Fredoka One', cursive; font-size: 1.4rem; color: var(--yellow); }
 
-  .history-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: center; min-height: 28px; }
-  .hist-chip { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-size: 0.85rem; font-weight: 800; flex-shrink: 0; }
-  .hist-chip.pass    { background: rgba(107,203,119,0.2); color: var(--green); border: 1.5px solid rgba(107,203,119,0.45); }
-  .hist-chip.fail    { background: rgba(255,107,107,0.15); color: var(--red);   border: 1.5px solid rgba(255,107,107,0.35); }
-  .hist-chip.pending { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.2); border: 1.5px solid rgba(255,255,255,0.1); }
-  .hist-chip.current { background: rgba(255,217,61,0.1); color: var(--yellow); border: 1.5px solid var(--yellow); }
+  /* ── History dots ── */
+  .history-row { display: flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: nowrap; }
+  .hist-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; transition: background 0.25s; }
+  .hist-dot.pass    { background: var(--green); }
+  .hist-dot.fail    { background: var(--red); }
+  .hist-dot.current { background: var(--yellow); opacity: 0.9; }
+  .hist-dot.pending { background: rgba(255,255,255,0.1); }
 
-  .word-card { background: var(--card); border-radius: 24px; padding: 32px 24px 24px;
+  /* ── Word card ── */
+  .word-card { background: var(--card); border-radius: 22px; padding: 28px 20px 22px;
     text-align: center; border: 1.5px solid rgba(255,255,255,0.07);
-    margin-bottom: 14px; position: relative; overflow: hidden; }
-  .word-card::before { content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(255,217,61,0.07) 0%, transparent 70%); }
+    margin-bottom: 12px; position: relative; overflow: hidden; }
+  .word-card::before { content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,217,61,0.07) 0%, transparent 65%); }
 
-  .word-emoji { font-size: 5.5rem; display: block; margin-bottom: 16px;
-    filter: drop-shadow(0 4px 20px rgba(255,217,61,0.25));
+  .word-emoji { font-size: 5rem; display: block; margin-bottom: 18px;
+    filter: drop-shadow(0 4px 18px rgba(255,217,61,0.22));
     animation: float 3s ease-in-out infinite; line-height: 1; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 
-  .position-badge { display: inline-block; font-size: 0.7rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 1px; padding: 3px 11px; border-radius: 20px;
-    background: rgba(77,150,255,0.15); color: var(--blue); border: 1px solid rgba(77,150,255,0.3);
-    margin-bottom: 14px; }
+  .word-display { font-family: 'Fredoka One', cursive; font-size: 3.4rem; color: white;
+    letter-spacing: 3px; line-height: 1; }
+  .word-display .r { color: var(--yellow); font-size: 4rem; display: inline-block;
+    animation: pr 2s ease-in-out infinite; }
+  @keyframes pr { 0%,100%{transform:scale(1)} 50%{transform:scale(1.13)} }
 
-  .word-display { font-family: 'Fredoka One', cursive; font-size: 3.2rem; color: white;
-    letter-spacing: 3px; line-height: 1.1; }
-  .word-display .r-letter { color: var(--yellow); font-size: 3.8rem; display: inline-block;
-    animation: pulse-r 2s ease-in-out infinite; }
-  @keyframes pulse-r { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
-
-  .mic-section { text-align: center; margin: 16px 0 10px; }
-  .mic-btn { width: 88px; height: 88px; border-radius: 50%;
+  /* ── Mic button ── */
+  .mic-section { text-align: center; margin: 14px 0 10px; }
+  .mic-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 16px 36px; border-radius: 14px; font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem; letter-spacing: 0.5px; cursor: pointer; border: none;
     background: linear-gradient(135deg, var(--red) 0%, #c0392b 100%);
-    border: 3px solid rgba(255,255,255,0.2); cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 2.2rem;
-    transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 24px rgba(255,107,107,0.4); }
-  .mic-btn:hover  { transform: scale(1.07); box-shadow: 0 6px 30px rgba(255,107,107,0.55); }
-  .mic-btn:active { transform: scale(0.96); }
+    color: white; box-shadow: 0 4px 20px rgba(255,107,107,0.4);
+    transition: transform 0.15s, box-shadow 0.15s; width: 100%; }
+  .mic-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 26px rgba(255,107,107,0.55); }
+  .mic-btn:active { transform: translateY(0) scale(0.98); }
   .mic-btn.listening { background: linear-gradient(135deg, var(--green) 0%, #27ae60 100%);
-    box-shadow: 0 4px 24px rgba(107,203,119,0.5); animation: mic-pulse 1s ease-in-out infinite; }
-  @keyframes mic-pulse {
-    0%,100%{box-shadow:0 4px 24px rgba(107,203,119,0.5)}
-    50%{box-shadow:0 4px 40px rgba(107,203,119,0.9),0 0 0 12px rgba(107,203,119,0.15)} }
-  .mic-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
+    box-shadow: 0 4px 20px rgba(107,203,119,0.5); animation: mp 1s ease-in-out infinite; }
+  @keyframes mp {
+    0%,100%{ box-shadow: 0 4px 20px rgba(107,203,119,0.5); }
+    50%    { box-shadow: 0 4px 36px rgba(107,203,119,0.9), 0 0 0 10px rgba(107,203,119,0.12); } }
+  .mic-icon { font-size: 1.4rem; }
 
-  .result-panel { border-radius: 20px; padding: 18px 20px; text-align: center;
-    margin: 10px 0; display: none; animation: slide-up 0.3s ease; }
-  @keyframes slide-up { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  /* ── Two-button row after attempt ── */
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; display: none; }
+  .btn-row.show { display: grid; }
+  .btn-try { padding: 14px; border-radius: 14px; font-family: 'Fredoka One', cursive;
+    font-size: 1rem; cursor: pointer; border: 2px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07); color: var(--text);
+    transition: transform 0.15s, background 0.15s; }
+  .btn-try:hover { background: rgba(255,255,255,0.13); transform: translateY(-1px); }
+  .btn-next { padding: 14px; border-radius: 14px; font-family: 'Fredoka One', cursive;
+    font-size: 1rem; cursor: pointer; border: none;
+    background: linear-gradient(135deg, var(--yellow) 0%, #ff9a3c 100%);
+    color: #1a1a2e; box-shadow: 0 4px 18px rgba(255,180,60,0.3);
+    transition: transform 0.15s, box-shadow 0.15s; }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255,180,60,0.45); }
+  .btn-next:active { transform: translateY(0); }
+
+  /* ── Result panel ── */
+  .result-panel { border-radius: 18px; padding: 16px 18px; text-align: center;
+    margin: 10px 0 0; display: none; animation: su 0.28s ease; }
+  @keyframes su { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
   .result-panel.show { display: block; }
-  .result-panel.great     { background: rgba(107,203,119,0.12); border: 1.5px solid rgba(107,203,119,0.35); }
-  .result-panel.good      { background: rgba(77,150,255,0.12);  border: 1.5px solid rgba(77,150,255,0.3); }
+  .result-panel.great     { background: rgba(107,203,119,0.12); border: 1.5px solid rgba(107,203,119,0.4); }
+  .result-panel.good      { background: rgba(77,150,255,0.11);  border: 1.5px solid rgba(77,150,255,0.35); }
   .result-panel.try-again { background: rgba(255,107,107,0.09); border: 1.5px solid rgba(255,107,107,0.3); }
 
-  .result-emoji { font-size: 2.4rem; margin-bottom: 4px; display: block; }
-  .result-title { font-family: 'Fredoka One', cursive; font-size: 1.6rem; margin-bottom: 4px; }
+  .result-icon  { font-size: 2rem; display: block; margin-bottom: 3px; }
+  .result-title { font-family: 'Fredoka One', cursive; font-size: 1.5rem; margin-bottom: 3px; }
   .result-panel.great     .result-title { color: var(--green); }
   .result-panel.good      .result-title { color: var(--blue); }
   .result-panel.try-again .result-title { color: var(--red); }
-  .result-msg  { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 4px; }
-  .heard-text  { font-size: 0.78rem; color: rgba(255,255,255,0.3); font-style: italic; }
+  .result-msg  { font-size: 0.85rem; color: var(--muted); }
+  .heard-text  { font-size: 0.75rem; color: rgba(255,255,255,0.28); font-style: italic; margin-top: 3px; }
 
-  .score-bar-mini { height: 10px; border-radius: 10px; background: rgba(255,255,255,0.08); margin: 10px 0 6px; overflow: hidden; }
-  .score-fill { height: 100%; border-radius: 10px; transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
-  .score-fill.great     { background: linear-gradient(90deg, var(--green), #a8edae); }
-  .score-fill.good      { background: linear-gradient(90deg, var(--blue), #90c4ff); }
-  .score-fill.try-again { background: linear-gradient(90deg, var(--red), #ffaaaa); }
-
-  .next-btn { width: 100%; padding: 14px; border-radius: 14px;
-    background: linear-gradient(135deg, var(--yellow) 0%, #ff9a3c 100%);
-    color: #1a1a2e; font-weight: 800; font-size: 1.05rem; border: none; cursor: pointer;
-    font-family: 'Fredoka One', cursive; letter-spacing: 0.5px;
-    transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 20px rgba(255,180,60,0.3);
-    display: none; margin-top: 10px; }
-  .next-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(255,180,60,0.45); }
-  .next-btn:active { transform: translateY(0); }
-  .next-btn.show   { display: block; }
-
-  .end-screen { text-align: center; padding: 32px 20px; background: var(--card); border-radius: 24px;
-    border: 1.5px solid rgba(255,255,255,0.07); display: none; }
-  .end-screen.show { display: block; animation: slide-up 0.4s ease; }
-  .end-big   { font-family: 'Fredoka One', cursive; font-size: 5rem; margin-bottom: 8px; }
-  .end-title { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--yellow); margin-bottom: 8px; }
-  .end-sub   { color: var(--text-muted); font-size: 1rem; margin-bottom: 24px; }
-  .end-stars { font-size: 2.5rem; letter-spacing: 8px; margin: 16px 0; }
+  /* ── End screen ── */
+  .end-screen { text-align: center; padding: 32px 20px; background: var(--card);
+    border-radius: 22px; border: 1.5px solid rgba(255,255,255,0.07); display: none; }
+  .end-screen.show { display: block; animation: su 0.4s ease; }
+  .end-big   { font-size: 4.5rem; margin-bottom: 6px; }
+  .end-title { font-family: 'Fredoka One', cursive; font-size: 1.9rem; color: var(--yellow); margin-bottom: 6px; }
+  .end-stars { font-size: 2.2rem; letter-spacing: 8px; margin: 12px 0; }
+  .end-sub   { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }
   .play-again-btn { padding: 14px 40px; border-radius: 14px;
     background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
-    color: white; font-weight: 800; font-size: 1.05rem; border: none; cursor: pointer;
-    font-family: 'Fredoka One', cursive; box-shadow: 0 4px 20px rgba(130,100,255,0.35);
-    transition: transform 0.15s, box-shadow 0.15s; }
-  .play-again-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(130,100,255,0.5); }
+    color: white; font-weight: 800; font-size: 1rem; border: none; cursor: pointer;
+    font-family: 'Fredoka One', cursive; box-shadow: 0 4px 18px rgba(130,100,255,0.35);
+    transition: transform 0.15s; }
+  .play-again-btn:hover { transform: translateY(-2px); }
 
-  .confetti-piece { position: fixed; width: 10px; height: 10px; border-radius: 2px;
-    pointer-events: none; z-index: 999; animation: confetti-fall 1.8s ease-in forwards; }
-  @keyframes confetti-fall {
+  /* ── Confetti ── */
+  .cp { position: fixed; width: 9px; height: 9px; border-radius: 2px;
+    pointer-events: none; z-index: 999; animation: cf 1.8s ease-in forwards; }
+  @keyframes cf {
     0%  { opacity:1; transform:translateY(-20px) rotate(0deg); }
     100%{ opacity:0; transform:translateY(100vh) rotate(720deg); } }
-
-  @media (max-width: 480px) {
-    .logo { font-size: 2rem; }
-    .word-display { font-size: 2.4rem; }
-    .word-display .r-letter { font-size: 2.9rem; }
-    .word-emoji { font-size: 4rem; }
-  }
 </style>
 </head>
 <body>
 <div class="stars"></div>
 <div class="app">
+
   <header>
-    <div class="logo">🦁 Roar Ranger!</div>
-    <div class="tagline">Say the word — train your R!</div>
+    <div class="logo">☠️ Arrr Matey!</div>
+    <div class="tagline">Say the word like a pirate!</div>
   </header>
 
   <div class="score-bar">
@@ -170,7 +166,6 @@
       <div class="score-val" id="points">0</div>
     </div>
     <div class="score-item" style="flex:1">
-      <div class="score-label">Round history</div>
       <div class="history-row" id="history-row"></div>
     </div>
     <div class="score-item">
@@ -181,307 +176,292 @@
 
   <div id="game-area">
     <div class="word-card" id="word-card">
-      <span class="word-emoji" id="word-emoji">🐉</span>
-      <div class="position-badge" id="position-badge">R at the start</div>
+      <span class="word-emoji" id="word-emoji">🏴‍☠️</span>
       <div class="word-display" id="word-display">ROAR</div>
     </div>
 
     <div class="mic-section">
-      <button class="mic-btn" id="mic-btn" onclick="startListening()">🎤</button>
-      <div class="mic-hint" id="mic-hint">Tap the mic and say the word!</div>
+      <button class="mic-btn" id="mic-btn" onclick="startListening()">
+        <span class="mic-icon">🎤</span>
+        <span id="mic-label">Tap to speak!</span>
+      </button>
     </div>
 
     <div class="result-panel" id="result-panel">
-      <span class="result-emoji" id="result-emoji"></span>
-      <div class="result-title" id="result-title"></div>
-      <div class="score-bar-mini"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
-      <div class="result-msg" id="result-msg"></div>
-      <div class="heard-text" id="heard-text"></div>
+      <span class="result-icon"  id="result-icon"></span>
+      <div class="result-title"  id="result-title"></div>
+      <div class="result-msg"    id="result-msg"></div>
+      <div class="heard-text"    id="heard-text"></div>
     </div>
 
-    <button class="next-btn" id="next-btn" onclick="nextRound()">Next word →</button>
+    <div class="btn-row" id="btn-row">
+      <button class="btn-try"  onclick="tryAgain()">🔄 Try again</button>
+      <button class="btn-next" id="btn-next" onclick="nextRound()">Next word →</button>
+    </div>
   </div>
 
   <div class="end-screen" id="end-screen">
     <div class="end-big"   id="end-trophy">🏆</div>
-    <div class="end-title" id="end-title">Amazing Roar Ranger!</div>
+    <div class="end-title" id="end-title">Legendary Pirate!</div>
     <div class="end-stars" id="end-stars">⭐⭐⭐</div>
     <div class="end-sub"   id="end-sub">You practiced every word!</div>
     <button class="play-again-btn" onclick="restartGame()">Play Again! 🔄</button>
   </div>
+
 </div>
-
 <script>
+// ─────────────────────────────────────────────────────────────────
+//  WORD BANK  (1st-grade level, emoji + word)
+// ─────────────────────────────────────────────────────────────────
 const ALL_WORDS = [
-  // ── R at the start ───────────────────────────────────────────────────────
-  { e:'🌹', w:'ROSE',       p:'R at the start' },
-  { e:'🚀', w:'ROCKET',     p:'R at the start' },
-  { e:'🌈', w:'RAINBOW',    p:'R at the start' },
-  { e:'🐇', w:'RABBIT',     p:'R at the start' },
-  { e:'🦝', w:'RACCOON',    p:'R at the start' },
-  { e:'🤖', w:'ROBOT',      p:'R at the start' },
-  { e:'🌧️', w:'RAIN',       p:'R at the start' },
-  { e:'🐀', w:'RAT',        p:'R at the start' },
-  { e:'🦏', w:'RHINO',      p:'R at the start' },
-  { e:'💍', w:'RING',       p:'R at the start' },
-  { e:'🛣️', w:'ROAD',       p:'R at the start' },
-  { e:'🪨', w:'ROCK',       p:'R at the start' },
-  { e:'🎀', w:'RIBBON',     p:'R at the start' },
-  { e:'🏃', w:'RUN',        p:'R at the start' },
-  { e:'🚢', w:'RUDDER',     p:'R at the start' },
-  { e:'🍚', w:'RICE',       p:'R at the start' },
-  { e:'🏡', w:'ROOF',       p:'R at the start' },
-  { e:'🎸', w:'RIFF',       p:'R at the start' },
+  // R at the start
+  {e:'🌧️',w:'RAIN'},   {e:'🌈',w:'RAINBOW'}, {e:'🐀',w:'RAT'},    {e:'🦝',w:'RACCOON'},
+  {e:'🐇',w:'RABBIT'}, {e:'🚀',w:'ROCKET'},  {e:'🌹',w:'ROSE'},   {e:'🤖',w:'ROBOT'},
+  {e:'💍',w:'RING'},   {e:'🛣️',w:'ROAD'},   {e:'🪨',w:'ROCK'},   {e:'🎀',w:'RIBBON'},
+  {e:'🏃',w:'RUN'},    {e:'🍚',w:'RICE'},    {e:'🏡',w:'ROOF'},   {e:'🦏',w:'RHINO'},
+  {e:'🚢',w:'ROW'},    {e:'🐸',w:'RIBBIT'},  {e:'🎸',w:'RIFF'},   {e:'🌿',w:'ROOT'},
+  {e:'🧻',w:'ROLL'},   {e:'🎲',w:'ROLL'},    {e:'🦘',w:'ROAM'},   {e:'🌊',w:'RIPPLE'},
+  {e:'🏋️',w:'RACK'},  {e:'🐾',w:'ROMP'},    {e:'🎯',w:'RANGE'},  {e:'🌅',w:'RISE'},
+  {e:'🏖️',w:'REEF'},  {e:'🐏',w:'RAM'},     {e:'🦊',w:'RED FOX'},{e:'🌰',w:'ROUND'},
+  {e:'🎻',w:'RIFF'},   {e:'🧩',w:'RIDDLE'},  {e:'🚁',w:'ROTOR'},  {e:'🍎',w:'RED'},
+  {e:'💥',w:'RUMBLE'}, {e:'🎠',w:'RIDE'},    {e:'🦌',w:'REINDEER'},{e:'📻',w:'RADIO'},
+  {e:'🐓',w:'ROOSTER'},{e:'🔴',w:'ROUND'},   {e:'🎪',w:'RING'},   {e:'🌺',w:'RED'},
+  {e:'🏰',w:'RUINS'},  {e:'🧢',w:'RED HAT'}, {e:'🐊',w:'REPTILE'},
 
-  // ── R at the end ─────────────────────────────────────────────────────────
-  { e:'🐻', w:'BEAR',       p:'R at the end' },
-  { e:'⭐', w:'STAR',       p:'R at the end' },
-  { e:'🚗', w:'CAR',        p:'R at the end' },
-  { e:'🚪', w:'DOOR',       p:'R at the end' },
-  { e:'🌸', w:'FLOWER',     p:'R at the end' },
-  { e:'🌊', w:'WATER',      p:'R at the end' },
-  { e:'🎸', w:'GUITAR',     p:'R at the end' },
-  { e:'🐯', w:'TIGER',      p:'R at the end' },
-  { e:'🌻', w:'SUNFLOWER',  p:'R at the end' },
-  { e:'🫙', w:'JAR',        p:'R at the end' },
-  { e:'🌙', w:'LUNAR',      p:'R at the end' },
-  { e:'🧸', w:'TEDDY BEAR', p:'R at the end' },
-  { e:'🏄', w:'SURFER',     p:'R at the end' },
-  { e:'🎯', w:'LASER',      p:'R at the end' },
-  { e:'🏔️', w:'GLACIER',    p:'R at the end' },
-  { e:'🦅', w:'FEATHER',    p:'R at the end' },
-  { e:'🧙', w:'SORCERER',   p:'R at the end' },
-  { e:'🦖', w:'DINOSAUR',   p:'R at the end' },
+  // R at the end
+  {e:'🐻',w:'BEAR'},   {e:'⭐',w:'STAR'},    {e:'🚗',w:'CAR'},    {e:'🚪',w:'DOOR'},
+  {e:'🌸',w:'FLOWER'}, {e:'🌊',w:'WATER'},   {e:'🐯',w:'TIGER'},  {e:'🦅',w:'FEATHER'},
+  {e:'🫙',w:'JAR'},    {e:'🦖',w:'DINOSAUR'},{e:'🦁',w:'ROAR'},   {e:'🧙',w:'SORCERER'},
+  {e:'🎸',w:'GUITAR'}, {e:'🌻',w:'SUNFLOWER'},{e:'🏄',w:'SURFER'},{e:'🎯',w:'LASER'},
+  {e:'🦋',w:'FLUTTER'},{e:'🐠',w:'CLOWNFISH'},{e:'🦺',w:'ARMOR'}, {e:'🌙',w:'LUNAR'},
+  {e:'🧊',w:'GLACIER'},{e:'🚂',w:'ENGINEER'},{e:'🌿',w:'VAPOR'},  {e:'🔦',w:'POWER'},
+  {e:'🏆',w:'WINNER'}, {e:'🎨',w:'COLOR'},   {e:'🌍',w:'WANDER'}, {e:'🦠',w:'SPIDER'},
+  {e:'🌾',w:'SUMMER'}, {e:'🎃',w:'OCTOBER'}, {e:'🍂',w:'WINTER'}, {e:'🌤️',w:'WEATHER'},
+  {e:'🎵',w:'LOUDER'}, {e:'🏡',w:'SHELTER'}, {e:'🌊',w:'RIVER'},  {e:'🎁',w:'WRAPPER'},
+  {e:'🧁',w:'BUTTER'}, {e:'🌭',w:'DINNER'},  {e:'🍳',w:'PEPPER'}, {e:'🌴',w:'LUMBER'},
+  {e:'🐢',w:'SLOWER'}, {e:'🦓',w:'THUNDER'}, {e:'🎈',w:'RUBBER'}, {e:'🌵',w:'CLUSTER'},
+  {e:'🦴',w:'STICKER'},{e:'🐳',w:'SWIMMER'}, {e:'🍀',w:'CLOVER'}, {e:'🌿',w:'SHIVER'},
 
-  // ── R in the middle ───────────────────────────────────────────────────────
-  { e:'🥕', w:'CARROT',     p:'R in the middle' },
-  { e:'🦜', w:'PARROT',     p:'R in the middle' },
-  { e:'🍒', w:'CHERRY',     p:'R in the middle' },
-  { e:'🐸', w:'FROG',       p:'R in the middle' },
-  { e:'🌳', w:'TREE',       p:'R in the middle' },
-  { e:'🥦', w:'BROCCOLI',   p:'R in the middle' },
-  { e:'🦒', w:'GIRAFFE',    p:'R in the middle' },
-  { e:'🐊', w:'CROCODILE',  p:'R in the middle' },
-  { e:'🦀', w:'CRAB',       p:'R in the middle' },
-  { e:'👑', w:'CROWN',      p:'R in the middle' },
-  { e:'🥁', w:'DRUM',       p:'R in the middle' },
-  { e:'🚜', w:'TRACTOR',    p:'R in the middle' },
-  { e:'🍊', w:'ORANGE',     p:'R in the middle' },
-  { e:'🦈', w:'SHARK',      p:'R in the middle' },
-  { e:'🏰', w:'FOREST',     p:'R in the middle' },
-  { e:'🐉', w:'DRAGON',     p:'R in the middle' },
-  { e:'🎺', w:'TRUMPET',    p:'R in the middle' },
-  { e:'🌁', w:'BRIDGE',     p:'R in the middle' },
-  { e:'🍓', w:'STRAWBERRY', p:'R in the middle' },
-  { e:'🎪', w:'CIRCUS',     p:'R in the middle' },
-  { e:'🎠', w:'CAROUSEL',   p:'R in the middle' },
-  { e:'🐿️', w:'SQUIRREL',   p:'R in the middle' },
-  { e:'🍇', w:'GRAPES',     p:'R in the middle' },
-  { e:'🧊', w:'FROZEN',     p:'R in the middle' },
-  { e:'🎻', w:'STRUM',      p:'R in the middle' },
-  { e:'🦋', w:'SPRITE',     p:'R in the middle' },
-  { e:'🌴', w:'SHRUB',      p:'R in the middle' },
-  { e:'🚁', w:'PROPELLER',  p:'R in the middle' },
+  // R in the middle
+  {e:'🥕',w:'CARROT'},  {e:'🦜',w:'PARROT'},  {e:'🍒',w:'CHERRY'}, {e:'🌳',w:'TREE'},
+  {e:'🥦',w:'BROCCOLI'},{e:'🦒',w:'GIRAFFE'}, {e:'🍓',w:'STRAWBERRY'},{e:'🐊',w:'CROCODILE'},
+  {e:'🦀',w:'CRAB'},    {e:'👑',w:'CROWN'},   {e:'🥁',w:'DRUM'},   {e:'🚜',w:'TRACTOR'},
+  {e:'🍊',w:'ORANGE'},  {e:'🦈',w:'SHARK'},   {e:'🏰',w:'FOREST'}, {e:'🐉',w:'DRAGON'},
+  {e:'🎺',w:'TRUMPET'}, {e:'🌁',w:'BRIDGE'},  {e:'🎪',w:'CIRCUS'}, {e:'🐿️',w:'SQUIRREL'},
+  {e:'🍇',w:'GRAPES'},  {e:'🧊',w:'FROZEN'},  {e:'🦋',w:'SPRING'}, {e:'🌴',w:'SHRUB'},
+  {e:'🚁',w:'PROPELLER'},{e:'🎻',w:'STRUM'},  {e:'🍎',w:'CRISP'},  {e:'🐦',w:'BIRD'},
+  {e:'🌾',w:'STRAW'},   {e:'🎠',w:'PRETTY'}, {e:'🐛',w:'GRUB'},   {e:'🌿',w:'GROW'},
+  {e:'🎯',w:'ARROW'},   {e:'🧁',w:'BROWNIE'},{e:'🌊',w:'SPRAY'},  {e:'🍞',w:'BREAD'},
+  {e:'🍇',w:'PRIZE'},   {e:'🎸',w:'STRUM'},  {e:'🌺',w:'PRICKLE'},{e:'🌻',w:'BRIGHTLY'},
+  {e:'🦴',w:'CRUNCH'},  {e:'🐠',w:'STRIPE'}, {e:'🚀',w:'BRAG'},   {e:'🎲',w:'TRICK'},
+  {e:'🌵',w:'PRICKLY'}, {e:'🎃',w:'CREAK'},  {e:'🍂',w:'CRISPY'}, {e:'🐾',w:'TREMBLE'},
+  {e:'🦋',w:'DRIFT'},   {e:'🏖️',w:'BRIGHT'},{e:'🌤️',w:'BREEZY'},{e:'🦠',w:'CREEP'},
+  {e:'🎵',w:'CRASH'},   {e:'🦓',w:'STRIPE'}, {e:'🐢',w:'CRAWL'},  {e:'🌍',w:'TRAVEL'},
+  {e:'🌸',w:'SPRAY'},   {e:'🍀',w:'GREEN'},  {e:'🎈',w:'GRIN'},   {e:'🦴',w:'CRACKLE'},
+  {e:'🐳',w:'SPRAY'},   {e:'🌾',w:'BROOM'},  {e:'🎁',w:'WRAP'},   {e:'🎨',w:'DRAW'},
+  {e:'🏆',w:'TRACK'},   {e:'🔦',w:'SPARK'},  {e:'🧩',w:'GRAB'},   {e:'📻',w:'PROGRAM'},
+  {e:'🏋️',w:'STRONG'}, {e:'🌅',w:'SUNRISE'},{e:'🌰',w:'CRISP'},  {e:'🎮',w:'PRESS'},
+  {e:'🎠',w:'CAROUSEL'},{e:'🐓',w:'CROW'},   {e:'🦌',w:'GRAZE'},  {e:'🌺',w:'PRETTY'},
 
-  // ── Two or more R sounds ──────────────────────────────────────────────────
-  { e:'🚂', w:'RAILROAD',   p:'Two R sounds!' },
-  { e:'💧', w:'RIVER',      p:'Two R sounds!' },
-  { e:'🦁', w:'ROAR',       p:'R at start and end!' },
-  { e:'🎡', w:'ROLLER',     p:'Two R sounds!' },
-  { e:'🐓', w:'ROOSTER',    p:'Two R sounds!' },
-  { e:'🔁', w:'RECORDER',   p:'Three R sounds!' },
-  { e:'🌹', w:'REPORTER',   p:'Three R sounds!' },
-  { e:'🔴', w:'RADAR',      p:'Two R sounds!' },
-  { e:'🦸', w:'WARRIOR',    p:'Two R sounds!' },
-  { e:'🎢', w:'ROLLER COASTER', p:'Lots of R sounds!' },
-  { e:'🌿', w:'RAINFOREST', p:'Lots of R sounds!' },
-  { e:'🚒', w:'FIRE TRUCK', p:'Two R sounds!' },
+  // Multiple R sounds
+  {e:'🚂',w:'RAILROAD'},   {e:'💧',w:'RIVER'},      {e:'🎡',w:'ROLLER'},
+  {e:'🌿',w:'RAINFOREST'}, {e:'🔁',w:'RECORDER'},   {e:'🦸',w:'WARRIOR'},
+  {e:'🐓',w:'ROOSTER'},    {e:'🌹',w:'REPORTER'},   {e:'🚒',w:'FIRE TRUCK'},
+  {e:'🎢',w:'ROLLER'},     {e:'🦁',w:'ROAR'},       {e:'🌊',w:'RIVER ROCK'},
+  {e:'🎠',w:'WHIRRER'},    {e:'🔴',w:'RADAR'},      {e:'🎪',w:'RINGLEADER'},
+  {e:'🌟',w:'RAINSTORM'},  {e:'🦋',w:'FLUTTERER'},  {e:'🐿️',w:'RASCAL'},
+  {e:'🚀',w:'ROAR'},       {e:'🏰',w:'ROOFTOP'},
 ];
 
 const ROUNDS_PER_GAME = 10;
-let gameWords = [];
-let currentRound = 0;
-let points = 0;
-let results = [];
+let gameWords = [], currentRound = 0, points = 0, results = [];
+let hasAttempted = false;
 
-function pickGameWords() {
+function pickWords() {
   return [...ALL_WORDS].sort(() => Math.random() - 0.5).slice(0, ROUNDS_PER_GAME);
 }
 
-// ── Mic / Speech ──────────────────────────────────────────────────────────────
-let isListening = false, micStream = null, recognition = null, micInitialised = false;
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+// ── Mic ───────────────────────────────────────────────────────────
+let isListening = false, micStream = null, recognition = null, micReady = false;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-async function initMicOnce() {
-  if (micInitialised) return true;
-  try { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); micInitialised = true; return true; }
-  catch(e) { setHint('⚠️ Microphone blocked — please allow access and reload!'); return false; }
+async function initMic() {
+  if (micReady) return true;
+  try { micStream = await navigator.mediaDevices.getUserMedia({audio:true}); micReady = true; return true; }
+  catch(e) { setLabel('⚠️ Allow mic access & reload'); return false; }
 }
 
-function makeRecognition() {
-  if (!SpeechRecognition) return null;
-  const r = new SpeechRecognition();
-  r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3; r.continuous = false;
-  r.onresult = onSpeechResult; r.onerror = onSpeechError; r.onend = onSpeechEnd;
+function makeRec() {
+  if (!SR) return null;
+  const r = new SR();
+  r.lang='en-US'; r.interimResults=false; r.maxAlternatives=3; r.continuous=false;
+  r.onresult = ev => {
+    const best = Array.from(ev.results[ev.results.length-1]).map(x=>x.transcript)[0];
+    isListening = false; resetMicBtn();
+    handleResult(scoreR(best, gameWords[currentRound].w), best);
+  };
+  r.onerror = e => {
+    isListening = false; resetMicBtn();
+    if (e.error==='no-speech') setLabel('Tap to speak!');
+    else if (e.error==='not-allowed') { setLabel('⚠️ Mic blocked — reload'); micReady=false; }
+    else if (e.error!=='aborted') setLabel('Tap to try again!');
+  };
+  r.onend = () => { if (isListening) { isListening=false; resetMicBtn(); } };
   return r;
 }
 
-function onSpeechResult(event) {
-  const best = Array.from(event.results[event.results.length-1]).map(r=>r.transcript)[0];
-  isListening = false; setMicIdle(); setHint('Tap to try again!');
-  showResult(scoreR(best, gameWords[currentRound].w), best);
-}
-function onSpeechError(e) {
-  isListening = false; setMicIdle();
-  if (e.error==='no-speech') setHint("I didn't hear anything — try again!");
-  else if (e.error==='not-allowed') { setHint('⚠️ Microphone blocked — please reload!'); micInitialised=false; }
-  else if (e.error!=='aborted') setHint('Something went wrong — tap to try again!');
-}
-function onSpeechEnd() { if (isListening) { isListening=false; setMicIdle(); setHint("Didn't catch that — tap to try again!"); } }
-function setMicIdle() { const b=document.getElementById('mic-btn'); b.className='mic-btn'; b.textContent='🎤'; }
-function setHint(t) { document.getElementById('mic-hint').textContent=t; }
-
 async function startListening() {
   if (isListening) return;
-  if (!SpeechRecognition) { setHint('⚠️ Try Chrome for microphone support!'); return; }
-  if (!micInitialised) { setHint('Getting mic ready...'); const ok=await initMicOnce(); if (!ok) return; }
+  if (!SR) { setLabel('⚠️ Use Chrome!'); return; }
+  if (!micReady) { setLabel('Getting mic...'); const ok=await initMic(); if(!ok) return; }
   isListening = true;
-  const b=document.getElementById('mic-btn'); b.className='mic-btn listening'; b.textContent='⏹';
-  setHint('Listening... say the word now!');
-  recognition = makeRecognition();
-  try { recognition.start(); } catch(e) { isListening=false; setMicIdle(); setHint('Tap to try again!'); }
+  const b=document.getElementById('mic-btn');
+  b.className='mic-btn listening';
+  b.innerHTML='<span class="mic-icon">⏹</span><span id="mic-label">Listening...</span>';
+  recognition = makeRec();
+  try { recognition.start(); } catch(e) { isListening=false; resetMicBtn(); }
 }
 
-// ── Scoring ───────────────────────────────────────────────────────────────────
-function scoreR(transcript, targetWord) {
-  const t=transcript.toLowerCase().trim(), w=targetWord.toLowerCase();
-  const rCount=(t.match(/r/g)||[]).length, wRCount=(w.match(/r/g)||[]).length;
-  const wordHeard=t.includes(w)||t.includes(w.slice(0,-1))||levenshtein(t,w)<=2;
-  const rRatio=wRCount>0?Math.min(rCount/wRCount,1):0;
-  const hasWSub=t.replace(/r/g,'w').includes(w.replace(/r/g,'w'))&&!t.includes(w);
-  if (hasWSub)                         return {level:'try-again',pass:false,score:10};
-  if (wordHeard && rRatio>=0.85)       return {level:'great',    pass:true, score:100};
-  if (wordHeard && rRatio>=0.5)        return {level:'good',     pass:true, score:60};
-  if (wordHeard)                       return {level:'good',     pass:true, score:50};
-  if (rCount>=wRCount && rCount>0)     return {level:'good',     pass:true, score:55};
-  if (rCount>0)                        return {level:'try-again',pass:false,score:30};
-  return                                      {level:'try-again',pass:false,score:10};
+function resetMicBtn() {
+  const b=document.getElementById('mic-btn');
+  b.className='mic-btn';
+  b.innerHTML='<span class="mic-icon">🎤</span><span id="mic-label">Tap to speak!</span>';
+}
+function setLabel(t) {
+  const el=document.getElementById('mic-label');
+  if(el) el.textContent=t;
 }
 
-function levenshtein(a,b) {
+// ── Scoring ───────────────────────────────────────────────────────
+function scoreR(transcript, word) {
+  const t=transcript.toLowerCase().trim(), w=word.toLowerCase();
+  const rc=(t.match(/r/g)||[]).length, wrc=(w.match(/r/g)||[]).length;
+  const heard=t.includes(w)||t.includes(w.slice(0,-1))||lev(t,w)<=2;
+  const ratio=wrc>0?Math.min(rc/wrc,1):0;
+  const wsub=t.replace(/r/g,'w').includes(w.replace(/r/g,'w'))&&!t.includes(w);
+  if (wsub)              return {level:'try-again',pass:false,score:10};
+  if (heard&&ratio>=.85) return {level:'great',    pass:true, score:100};
+  if (heard&&ratio>=.5)  return {level:'good',     pass:true, score:60};
+  if (heard)             return {level:'good',     pass:true, score:50};
+  if (rc>=wrc&&rc>0)     return {level:'good',     pass:true, score:55};
+  if (rc>0)              return {level:'try-again',pass:false,score:30};
+  return                        {level:'try-again',pass:false,score:10};
+}
+
+function lev(a,b){
   const m=a.length,n=b.length;
-  const dp=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i===0?j:j===0?i:0));
-  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++)
-    dp[i][j]=a[i-1]===b[j-1]?dp[i-1][j-1]:1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
-  return dp[m][n];
+  const d=Array.from({length:m+1},(_,i)=>Array.from({length:n+1},(_,j)=>i===0?j:j===0?i:0));
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)
+    d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]:1+Math.min(d[i-1][j],d[i][j-1],d[i-1][j-1]);
+  return d[m][n];
 }
 
-// ── UI ────────────────────────────────────────────────────────────────────────
-function highlightWord(word) {
-  return word.split('').map(l=>(l==='R'||l==='r')?`<span class="r-letter">${l}</span>`:l).join('');
+// ── UI ────────────────────────────────────────────────────────────
+function hl(word) {
+  return word.split('').map(l=>(l==='R'||l==='r')?`<span class="r">${l}</span>`:l).join('');
 }
 
 function buildHistory() {
   const row=document.getElementById('history-row');
   row.innerHTML='';
-  for (let i=0;i<ROUNDS_PER_GAME;i++) {
-    const c=document.createElement('div');
-    if      (i<currentRound)  { c.className='hist-chip '+(results[i]?'pass':'fail'); c.textContent=results[i]?'✓':'✗'; }
-    else if (i===currentRound){ c.className='hist-chip current'; c.textContent='•'; }
-    else                      { c.className='hist-chip pending'; c.textContent='·'; }
-    row.appendChild(c);
+  for(let i=0;i<ROUNDS_PER_GAME;i++){
+    const d=document.createElement('div');
+    if      (i<currentRound)  d.className='hist-dot '+(results[i]?'pass':'fail');
+    else if (i===currentRound)d.className='hist-dot current';
+    else                       d.className='hist-dot pending';
+    row.appendChild(d);
   }
 }
 
 function loadRound() {
-  const round=gameWords[currentRound];
-  document.getElementById('word-emoji').textContent    = round.e;
-  document.getElementById('position-badge').textContent = round.p;
-  document.getElementById('word-display').innerHTML    = highlightWord(round.w);
-  document.getElementById('round-num').textContent     = `${currentRound+1}/${ROUNDS_PER_GAME}`;
-  document.getElementById('result-panel').className    = 'result-panel';
-  document.getElementById('next-btn').className        = 'next-btn';
-  setMicIdle(); setHint('Tap the mic and say the word!');
+  hasAttempted = false;
+  const rd=gameWords[currentRound];
+  document.getElementById('word-emoji').textContent   = rd.e;
+  document.getElementById('word-display').innerHTML   = hl(rd.w);
+  document.getElementById('round-num').textContent    = `${currentRound+1}/${ROUNDS_PER_GAME}`;
+  document.getElementById('result-panel').className   = 'result-panel';
+  document.getElementById('btn-row').className        = 'btn-row';
+  resetMicBtn();
   buildHistory();
   const card=document.getElementById('word-card');
-  card.style.animation='none'; card.offsetHeight; card.style.animation='slide-up 0.35s ease';
+  card.style.animation='none'; card.offsetHeight; card.style.animation='su 0.32s ease';
 }
 
-function showResult(result, transcript) {
+function handleResult(result, transcript) {
   const msgs={
-    great:     ['That R was AMAZING! 🎉','You sound like a true Roar Ranger!','Perfect — nailed it!'],
-    good:      ['Nice! You made an R sound!','Getting better! Keep it up!','The R is coming through!'],
-    'try-again':['Try curling your tongue back!','Almost! Say it nice and strong!','Growl like a lion for the R!']
+    great:      ['That R was AMAZING! 🎉','Perfect — you nailed it!','You sound like a true pirate!'],
+    good:       ['Nice R sound!','Getting better! Keep it up!','The R is coming through!'],
+    'try-again':['Try curling your tongue back!','Almost — say it nice and strong!','Growl like a pirate for the R!']
   };
-  const emojis={great:'🌟',good:'⚡','try-again':'💪'};
-  const titles={great:'AWESOME!',good:'Nice Job!','try-again':'Try Again!'};
-  const fills ={great:100,good:65,'try-again':30};
+  const icons  ={great:'🌟',good:'⚡','try-again':'💪'};
+  const titles ={great:'AWESOME!',good:'Nice Job!','try-again':'Try Again!'};
 
   const panel=document.getElementById('result-panel');
   panel.className=`result-panel show ${result.level}`;
-  document.getElementById('result-emoji').textContent = emojis[result.level];
+  document.getElementById('result-icon').textContent  = icons[result.level];
   document.getElementById('result-title').textContent = titles[result.level];
   document.getElementById('result-msg').textContent   = msgs[result.level][Math.floor(Math.random()*3)];
   document.getElementById('heard-text').textContent   = transcript?`I heard: "${transcript}"` :'';
 
-  const fill=document.getElementById('score-fill');
-  fill.className=`score-fill ${result.level}`;
-  setTimeout(()=>{ fill.style.width=fills[result.level]+'%'; },50);
-
   points+=result.score;
   document.getElementById('points').textContent=points;
-  results[currentRound]=result.pass;
+
+  // Only record first attempt per round
+  if (!hasAttempted) { results[currentRound]=result.pass; hasAttempted=true; }
   buildHistory();
 
-  const nb=document.getElementById('next-btn');
+  const nb=document.getElementById('btn-next');
   nb.textContent=currentRound<ROUNDS_PER_GAME-1?'Next word →':'See my score! 🏆';
-  nb.className='next-btn show';
-  if (result.level==='great') spawnConfetti();
+  document.getElementById('btn-row').className='btn-row show';
+  if(result.level==='great') confetti();
+}
+
+function tryAgain() {
+  document.getElementById('result-panel').className='result-panel';
+  document.getElementById('btn-row').className='btn-row';
+  resetMicBtn();
 }
 
 function nextRound() {
   currentRound++;
-  currentRound>=ROUNDS_PER_GAME ? showEndScreen() : loadRound();
+  currentRound>=ROUNDS_PER_GAME ? endScreen() : loadRound();
 }
 
-function showEndScreen() {
+function endScreen() {
   document.getElementById('game-area').style.display='none';
   document.getElementById('end-screen').className='end-screen show';
-  const pass=results.filter(Boolean).length, pct=pass/ROUNDS_PER_GAME;
+  const p=results.filter(Boolean).length, pct=p/ROUNDS_PER_GAME;
   let trophy,title,stars,sub;
-  if (pct>=0.8) { trophy='🏆'; title='Legendary Roar Ranger!'; stars='⭐⭐⭐'; sub=`You passed ${pass} out of ${ROUNDS_PER_GAME} words — incredible!`; }
-  else if (pct>=0.5) { trophy='🥇'; title='Super Roar Ranger!'; stars='⭐⭐'; sub=`${pass} out of ${ROUNDS_PER_GAME} — great job, keep practicing!`; }
-  else { trophy='🌱'; title='Keep Roaring!'; stars='⭐'; sub=`You practiced ${ROUNDS_PER_GAME} words! Every try makes you stronger!`; }
+  if (pct>=.8){ trophy='🏆';title='Legendary Pirate!';   stars='⭐⭐⭐';sub=`You passed ${p} out of ${ROUNDS_PER_GAME} — incredible!`; }
+  else if(pct>=.5){trophy='🥇';title='Super Pirate!';    stars='⭐⭐'; sub=`${p} out of ${ROUNDS_PER_GAME} — great job, keep practicing!`;}
+  else {          trophy='⚓';title='Keep Practicing!'; stars='⭐';  sub=`You tried ${ROUNDS_PER_GAME} words! Every try makes you stronger!`;}
   document.getElementById('end-trophy').textContent=trophy;
   document.getElementById('end-title').textContent=title;
   document.getElementById('end-stars').textContent=stars;
   document.getElementById('end-sub').textContent=sub;
-  spawnConfetti();
+  confetti();
 }
 
 function restartGame() {
-  currentRound=0; points=0; results=[];
-  gameWords=pickGameWords();
+  currentRound=0; points=0; results=[]; hasAttempted=false;
+  gameWords=pickWords();
   document.getElementById('points').textContent='0';
   document.getElementById('game-area').style.display='block';
   document.getElementById('end-screen').className='end-screen';
   loadRound();
 }
 
-function spawnConfetti() {
-  const colors=['#FFD93D','#FF6B6B','#6BCB77','#4D96FF','#C77DFF','#FF9A3C'];
+function confetti() {
+  const cols=['#FFD93D','#FF6B6B','#6BCB77','#4D96FF','#C77DFF','#FF9A3C'];
   for(let i=0;i<28;i++) setTimeout(()=>{
     const el=document.createElement('div');
-    el.className='confetti-piece';
-    el.style.left=Math.random()*100+'vw'; el.style.top='-10px';
-    el.style.background=colors[Math.floor(Math.random()*colors.length)];
-    el.style.transform=`rotate(${Math.random()*360}deg)`;
-    el.style.animationDuration=(1.2+Math.random())+'s';
+    el.className='cp';
+    el.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${cols[Math.floor(Math.random()*cols.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${1.2+Math.random()}s`;
     document.body.appendChild(el); setTimeout(()=>el.remove(),2500);
-  }, i*55);
+  },i*55);
 }
 
-gameWords=pickGameWords();
+gameWords=pickWords();
 loadRound();
 </script>
 </body>
