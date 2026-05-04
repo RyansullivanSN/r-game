@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roar Ranger — R Sound Adventure!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFD93D;
+    --yellow-dark: #F0A500;
+    --red: #FF6B6B;
+    --green: #6BCB77;
+    --blue: #4D96FF;
+    --purple: #C77DFF;
+    --bg: #1a1a2e;
+    --bg2: #16213e;
+    --bg3: #0f3460;
+    --card: #1e2a4a;
+    --card2: #253155;
+    --text: #f0f0f0;
+    --text-muted: #8899bb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .stars {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(77,150,255,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(199,125,255,0.05) 0%, transparent 60%);
+  }
+  .stars::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 60%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 25%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 75%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 40%, white 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 15% 85%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 10%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 90%, white 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 55%, rgba(255,255,255,0.6) 0%, transparent 100%);
+    opacity: 0.7;
+  }
+
+  .app { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 20px; }
+
+  header {
+    text-align: center;
+    padding: 24px 0 16px;
+  }
+  .logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.8rem;
+    background: linear-gradient(135deg, var(--yellow) 0%, #ff9a3c 50%, var(--red) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 12px rgba(255,180,60,0.35));
+    letter-spacing: 1px;
+  }
+  .tagline { font-size: 0.95rem; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+
+  .score-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card); border-radius: 16px; padding: 12px 20px;
+    margin: 16px 0; border: 1.5px solid rgba(255,255,255,0.06);
+  }
+  .score-item { text-align: center; }
+  .score-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .score-val {
+    font-family: 'Fredoka One', cursive; font-size: 1.5rem;
+    color: var(--yellow);
+  }
+  .pokeball-row { display: flex; gap: 6px; align-items: center; }
+  .pokeball {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: linear-gradient(180deg, var(--red) 50%, white 50%);
+    border: 2px solid rgba(255,255,255,0.3);
+    position: relative; transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .pokeball::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 7px; height: 7px; border-radius: 50%;
+    background: white; border: 1.5px solid rgba(0,0,0,0.2);
+  }
+  .pokeball.caught { background: linear-gradient(180deg, #555 50%, #333 50%); opacity: 0.4; }
+
+  .creature-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 28px 24px 20px;
+    text-align: center;
+    border: 1.5px solid rgba(255,255,255,0.07);
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .creature-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,217,61,0.08) 0%, transparent 70%);
+  }
+
+  .creature-emoji {
+    font-size: 5.5rem;
+    display: block;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 20px rgba(255,217,61,0.3));
+    animation: float 3s ease-in-out infinite;
+    line-height: 1;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .creature-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .word-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    color: white;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .word-display .r-letter {
+    color: var(--yellow);
+    font-size: 3.6rem;
+    display: inline-block;
+    animation: pulse-r 2s ease-in-out infinite;
+  }
+  @keyframes pulse-r {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .position-badge {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 20px;
+    background: rgba(77,150,255,0.15);
+    color: var(--blue); border: 1px solid rgba(77,150,255,0.3);
+    margin-bottom: 16px;
+  }
+
+  .hint {
+    font-size: 0.88rem; color: var(--text-muted); font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  .mic-section { text-align: center; margin: 16px 0; }
+
+  .mic-btn {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red) 0%, #c0392b 100%);
+    border: 3px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 24px rgba(255,107,107,0.4);
+    position: relative;
+  }
+  .mic-btn:hover { transform: scale(1.07); box-shadow: 0 6px 30px rgba(255,107,107,0.55); }
+  .mic-btn:active { transform: scale(0.96); }
+  .mic-btn.listening {
+    background: linear-gradient(135deg, var(--green) 0%, #27ae60 100%);
+    box-shadow: 0 4px 24px rgba(107,203,119,0.5);
+    animation: mic-pulse 1s ease-in-out infinite;
+  }
+  @keyframes mic-pulse {
+    0%, 100% { box-shadow: 0 4px 24px rgba(107,203,119,0.5); }
+    50% { box-shadow: 0 4px 40px rgba(107,203,119,0.9), 0 0 0 12px rgba(107,203,119,0.15); }
+  }
+
+  .mic-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
+
+  .result-panel {
+    border-radius: 20px; padding: 20px;
+    text-align: center; margin: 12px 0;
+    display: none;
+    animation: slide-up 0.3s ease;
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .result-panel.show { display: block; }
+
+  .result-panel.great {
+    background: rgba(107,203,119,0.12);
+    border: 1.5px solid rgba(107,203,119,0.35);
+  }
+  .result-panel.good {
+    background: rgba(77,150,255,0.12);
+    border: 1.5px solid rgba(77,150,255,0.3);
+  }
+  .result-panel.try-again {
+    background: rgba(255,217,61,0.10);
+    border: 1.5px solid rgba(255,217,61,0.3);
+  }
+
+  .result-emoji { font-size: 2.5rem; margin-bottom: 6px; display: block; }
+  .result-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem; margin-bottom: 4px;
+  }
+  .result-panel.great .result-title { color: var(--green); }
+  .result-panel.good .result-title { color: var(--blue); }
+  .result-panel.try-again .result-title { color: var(--yellow); }
+
+  .result-msg { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 4px; }
+  .heard-text { font-size: 0.82rem; color: rgba(255,255,255,0.35); font-style: italic; }
+
+  .score-bar-mini {
+    height: 10px; border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    margin: 10px 0 6px; overflow: hidden;
+  }
+  .score-fill {
+    height: 100%; border-radius: 10px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .score-fill.great { background: linear-gradient(90deg, var(--green), #a8edae); }
+  .score-fill.good { background: linear-gradient(90deg, var(--blue), #90c4ff); }
+  .score-fill.try-again { background: linear-gradient(90deg, var(--yellow), #ffe680); }
+
+  .next-btn {
+    width: 100%; padding: 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--yellow) 0%, #ff9a3c 100%);
+    color: #1a1a2e; font-weight: 800; font-size: 1.05rem;
+    border: none; cursor: pointer;
+    font-family: 'Fredoka One', cursive; letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(255,180,60,0.3);
+    display: none;
+    margin-top: 10px;
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(255,180,60,0.45); }
+  .next-btn:active { transform: translateY(0); }
+  .next-btn.show { display: block; }
+
+  .progress-track {
+    display: flex; gap: 6px; justify-content: center; margin: 16px 0 8px;
+  }
+  .progress-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    transition: background 0.3s;
+  }
+  .progress-dot.done-great { background: var(--green); }
+  .progress-dot.done-good { background: var(--blue); }
+  .progress-dot.done-try { background: var(--yellow); }
+  .progress-dot.current { background: white; box-shadow: 0 0 8px rgba(255,255,255,0.5); }
+
+  .end-screen {
+    text-align: center; padding: 32px 20px;
+    background: var(--card); border-radius: 24px;
+    border: 1.5px solid rgba(255,255,255,0.07);
+    display: none;
+  }
+  .end-screen.show { display: block; animation: slide-up 0.4s ease; }
+  .end-big { font-family: 'Fredoka One', cursive; font-size: 5rem; margin-bottom: 8px; }
+  .end-title { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--yellow); margin-bottom: 8px; }
+  .end-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 24px; }
+  .end-stars { font-size: 2.5rem; letter-spacing: 8px; margin: 16px 0; }
+
+  .play-again-btn {
+    padding: 14px 40px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+    color: white; font-weight: 800; font-size: 1.05rem;
+    border: none; cursor: pointer;
+    font-family: 'Fredoka One', cursive; letter-spacing: 0.5px;
+    box-shadow: 0 4px 20px rgba(130,100,255,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .play-again-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(130,100,255,0.5); }
+
+  .confetti-piece {
+    position: fixed; width: 10px; height: 10px;
+    border-radius: 2px; pointer-events: none; z-index: 999;
+    animation: confetti-fall 1.8s ease-in forwards;
+  }
+  @keyframes confetti-fall {
+    0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  @media (max-width: 480px) {
+    .logo { font-size: 2rem; }
+    .word-display { font-size: 2.2rem; }
+    .word-display .r-letter { font-size: 2.6rem; }
+    .creature-emoji { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="app">
+  <header>
+    <div class="logo">🦁 Roar Ranger!</div>
+    <div class="tagline">Say the word — train your R!</div>
+  </header>
+
+  <div class="score-bar">
+    <div class="score-item">
+      <div class="score-label">Points</div>
+      <div class="score-val" id="points">0</div>
+    </div>
+    <div class="score-item">
+      <div class="score-label">Caught</div>
+      <div class="pokeball-row" id="pokeballs"></div>
+    </div>
+    <div class="score-item">
+      <div class="score-label">Round</div>
+      <div class="score-val" id="round-num">1/8</div>
+    </div>
+  </div>
+
+  <div id="game-area">
+    <div class="creature-card" id="creature-card">
+      <span class="creature-emoji" id="creature-emoji">🐉</span>
+      <div class="creature-name" id="creature-name">Loading...</div>
+      <div class="position-badge" id="position-badge">R at start</div>
+      <div class="word-display" id="word-display">ROAR</div>
+      <div class="hint" id="word-hint">Say it like a dragon! 🔥</div>
+    </div>
+
+    <div class="progress-track" id="progress-track"></div>
+
+    <div class="mic-section">
+      <button class="mic-btn" id="mic-btn" onclick="startListening()">🎤</button>
+      <div class="mic-hint" id="mic-hint">Tap the mic and say the word!</div>
+    </div>
+
+    <div class="result-panel" id="result-panel">
+      <span class="result-emoji" id="result-emoji"></span>
+      <div class="result-title" id="result-title"></div>
+      <div class="score-bar-mini"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+      <div class="result-msg" id="result-msg"></div>
+      <div class="heard-text" id="heard-text"></div>
+    </div>
+
+    <button class="next-btn" id="next-btn" onclick="nextRound()">Next creature! →</button>
+  </div>
+
+  <div class="end-screen" id="end-screen">
+    <div class="end-big" id="end-trophy">🏆</div>
+    <div class="end-title" id="end-title">Amazing Roar Ranger!</div>
+    <div class="end-stars" id="end-stars">⭐⭐⭐</div>
+    <div class="end-sub" id="end-sub">You caught all the creatures!</div>
+    <button class="play-again-btn" onclick="restartGame()">Play Again! 🔄</button>
+  </div>
+</div>
+
+<script>
+const ROUNDS = [
+  { emoji: '🐉', name: 'Raichu-Dragon', word: 'ROAR', hint: 'Make a big dragon roar!', position: 'R at start & end' },
+  { emoji: '🦊', name: 'Rapidash Fox', word: 'RABBIT', hint: 'This fox moves like a rabbit!', position: 'R at start' },
+  { emoji: '🐻', name: 'Beartic', word: 'BEAR', hint: 'Growl like a big bear!', position: 'R at end' },
+  { emoji: '🦅', name: 'Rufflet Eagle', word: 'ARROW', hint: 'This eagle shoots like an arrow!', position: 'R in middle' },
+  { emoji: '🐊', name: 'Feraligatr', word: 'CROCODILE', hint: 'A crunchy croc!', position: 'R in middle' },
+  { emoji: '🦁', name: 'Arcanine Lion', word: 'ROARRR', hint: 'THE BIGGEST ROAR EVER!', position: 'Lots of R!' },
+  { emoji: '🐸', name: 'Greninja Frog', word: 'FROG', hint: 'Ribbbit says the frog!', position: 'R in middle' },
+  { emoji: '🦄', name: 'Rapidash Unicorn', word: 'RAINBOW', hint: 'A rainbow unicorn!', position: 'R at start' },
+];
+
+let currentRound = 0;
+let points = 0;
+let results = [];
+let isListening = false;
+
+// Single persistent mic stream — requested once, kept alive all game
+let micStream = null;
+let recognition = null;
+let micInitialised = false;
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+async function initMicOnce() {
+  if (micInitialised) return true;
+  try {
+    // Keep the stream open — never stop its tracks
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micInitialised = true;
+    return true;
+  } catch(e) {
+    setHint('⚠️ Microphone blocked — please allow access and reload!');
+    return false;
+  }
+}
+
+function makeRecognition() {
+  if (!SpeechRecognition) return null;
+  const r = new SpeechRecognition();
+  r.lang = 'en-US';
+  r.interimResults = false;
+  r.maxAlternatives = 3;
+  r.continuous = false;
+  r.onresult = onSpeechResult;
+  r.onerror = onSpeechError;
+  r.onend = onSpeechEnd;
+  return r;
+}
+
+function onSpeechResult(event) {
+  const best = Array.from(event.results[event.results.length - 1]).map(r => r.transcript)[0];
+  isListening = false;
+  setMicIdle();
+  setHint('Tap to try again!');
+  showResult(scoreR(best, ROUNDS[currentRound].word), best);
+}
+
+function onSpeechError(e) {
+  isListening = false;
+  setMicIdle();
+  if (e.error === 'no-speech') setHint("I didn't hear anything — try again!");
+  else if (e.error === 'not-allowed') { setHint('⚠️ Microphone blocked — please reload!'); micInitialised = false; }
+  else if (e.error !== 'aborted') setHint('Something went wrong — tap to try again!');
+}
+
+function onSpeechEnd() {
+  if (isListening) { isListening = false; setMicIdle(); setHint("Didn't catch that — tap to try again!"); }
+}
+
+function setMicIdle() {
+  const b = document.getElementById('mic-btn');
+  b.className = 'mic-btn'; b.textContent = '🎤';
+}
+function setHint(t) { document.getElementById('mic-hint').textContent = t; }
+
+function highlightWord(word, rPositions) {
+  const letters = word.split('');
+  return letters.map((l, i) =>
+    (l === 'R' || l === 'r')
+      ? `<span class="r-letter">${l}</span>`
+      : l
+  ).join('');
+}
+
+function buildProgressTrack() {
+  const track = document.getElementById('progress-track');
+  track.innerHTML = '';
+  ROUNDS.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'progress-dot' + (i === currentRound ? ' current' : '');
+    if (i < currentRound && results[i]) {
+      if (results[i] === 'great') dot.className = 'progress-dot done-great';
+      else if (results[i] === 'good') dot.className = 'progress-dot done-good';
+      else dot.className = 'progress-dot done-try';
+    }
+    track.appendChild(dot);
+  });
+}
+
+function buildPokeballs() {
+  const row = document.getElementById('pokeballs');
+  row.innerHTML = '';
+  ROUNDS.forEach((_, i) => {
+    const pb = document.createElement('div');
+    pb.className = 'pokeball' + (i >= currentRound ? ' caught' : '');
+    row.appendChild(pb);
+  });
+}
+
+function loadRound() {
+  const round = ROUNDS[currentRound];
+  document.getElementById('creature-emoji').textContent = round.emoji;
+  document.getElementById('creature-name').textContent = round.name;
+  document.getElementById('position-badge').textContent = round.position;
+  document.getElementById('word-display').innerHTML = highlightWord(round.word, round.rPositions);
+  document.getElementById('word-hint').textContent = round.hint;
+  document.getElementById('round-num').textContent = `${currentRound + 1}/${ROUNDS.length}`;
+
+  const panel = document.getElementById('result-panel');
+  panel.className = 'result-panel';
+  document.getElementById('next-btn').className = 'next-btn';
+
+  const micBtn = document.getElementById('mic-btn');
+  micBtn.className = 'mic-btn';
+  micBtn.textContent = '🎤';
+  document.getElementById('mic-hint').textContent = 'Tap the mic and say the word!';
+
+  buildProgressTrack();
+  buildPokeballs();
+
+  // Animate creature in
+  const card = document.getElementById('creature-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'slide-up 0.35s ease';
+}
+
+function scoreR(transcript, targetWord) {
+  const t = transcript.toLowerCase().trim();
+  const w = targetWord.toLowerCase();
+
+  // Count R sounds in transcript
+  const rCount = (t.match(/r/g) || []).length;
+  const wRCount = (w.match(/r/g) || []).length;
+
+  // Check if the word was recognized at all
+  const wordHeard = t.includes(w) || t.includes(w.slice(0, -1)) || levenshtein(t, w) <= 2;
+
+  // Count R sounds expected
+  const rRatio = wRCount > 0 ? Math.min(rCount / wRCount, 1) : 0;
+
+  // Check R-substitutions (common: w/r confusion → "wabbit" for "rabbit")
+  const wSubstitution = t.replace(/r/g, 'w');
+  const hasWsubstitution = wSubstitution.includes(w.replace(/r/g, 'w')) && !t.includes(w);
+
+  if (hasWsubstitution) return { level: 'try-again', score: 20, label: 'Almost!' };
+  if (wordHeard && rRatio >= 0.85) return { level: 'great', score: 100, label: 'Perfect R!' };
+  if (wordHeard && rRatio >= 0.5) return { level: 'good', score: 60, label: 'Good try!' };
+  if (wordHeard) return { level: 'good', score: 50, label: 'Nice work!' };
+  if (rCount >= wRCount) return { level: 'good', score: 55, label: 'Great R sound!' };
+  if (rCount > 0) return { level: 'try-again', score: 30, label: 'Keep trying!' };
+  return { level: 'try-again', score: 10, label: 'Try again!' };
+}
+
+function levenshtein(a, b) {
+  const m = a.length, n = b.length;
+  const dp = Array.from({length: m+1}, (_, i) => Array.from({length: n+1}, (_, j) => i === 0 ? j : j === 0 ? i : 0));
+  for (let i = 1; i <= m; i++)
+    for (let j = 1; j <= n; j++)
+      dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+  return dp[m][n];
+}
+
+function showResult(result, transcript) {
+  const panel = document.getElementById('result-panel');
+  const msgs = {
+    great: ['Woohoo! That R was AMAZING! 🎉', 'You sound like a true Roar Ranger!', 'That creature is SO impressed!'],
+    good: ['Nice! You made an R sound!', 'Getting better! Keep it up!', 'The creature heard your R!'],
+    'try-again': ['Try making your tongue curl back!', 'Almost! Say it nice and strong!', 'Tip: growl like a lion for R!']
+  };
+  const emojis = { great: '🌟', good: '⚡', 'try-again': '💪' };
+  const titles = { great: 'AWESOME!', good: 'Nice Job!', 'try-again': 'Try Again!' };
+  const fills = { great: 100, good: 65, 'try-again': 30 };
+
+  const msg = msgs[result.level][Math.floor(Math.random() * 3)];
+
+  panel.className = `result-panel show ${result.level}`;
+  document.getElementById('result-emoji').textContent = emojis[result.level];
+  document.getElementById('result-title').textContent = titles[result.level];
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('heard-text').textContent = transcript ? `I heard: "${transcript}"` : '';
+
+  const fill = document.getElementById('score-fill');
+  fill.className = `score-fill ${result.level}`;
+  setTimeout(() => { fill.style.width = fills[result.level] + '%'; }, 50);
+
+  points += result.score;
+  document.getElementById('points').textContent = points;
+
+  results[currentRound] = result.level;
+  buildProgressTrack();
+
+  const nextBtn = document.getElementById('next-btn');
+  if (currentRound < ROUNDS.length - 1) {
+    nextBtn.textContent = 'Next creature! →';
+  } else {
+    nextBtn.textContent = 'See my score! 🏆';
+  }
+  nextBtn.className = 'next-btn show';
+
+  if (result.level === 'great') spawnConfetti();
+}
+
+async function startListening() {
+  if (isListening) return;
+  if (!SpeechRecognition) { setHint('⚠️ Try Chrome for microphone support!'); return; }
+
+  // First tap: request mic permission once and hold the stream open forever
+  if (!micInitialised) {
+    setHint('Getting mic ready...');
+    const ok = await initMicOnce();
+    if (!ok) return;
+  }
+
+  isListening = true;
+  const micBtn = document.getElementById('mic-btn');
+  micBtn.className = 'mic-btn listening';
+  micBtn.textContent = '⏹';
+  setHint('Listening... say the word now!');
+
+  // Always create a fresh recognition instance per tap (Chrome requires this)
+  // but Chrome won't re-prompt because the getUserMedia stream is already open
+  recognition = makeRecognition();
+  try { recognition.start(); }
+  catch(e) { isListening = false; setMicIdle(); setHint('Tap to try again!'); }
+}
+
+function nextRound() {
+  currentRound++;
+  if (currentRound >= ROUNDS.length) {
+    showEndScreen();
+  } else {
+    loadRound();
+  }
+}
+
+function showEndScreen() {
+  document.getElementById('game-area').style.display = 'none';
+  const endScreen = document.getElementById('end-screen');
+  endScreen.className = 'end-screen show';
+
+  const greatCount = results.filter(r => r === 'great').length;
+  const goodCount = results.filter(r => r === 'good').length;
+  const total = ROUNDS.length;
+  const pct = (greatCount + goodCount) / total;
+
+  let trophy, title, stars, sub;
+  if (pct >= 0.85) {
+    trophy = '🏆'; title = 'Legendary Roar Ranger!'; stars = '⭐⭐⭐';
+    sub = `You got ${greatCount} perfect R sounds! You're a champion!`;
+  } else if (pct >= 0.6) {
+    trophy = '🥇'; title = 'Super Roar Ranger!'; stars = '⭐⭐';
+    sub = `Great work! ${greatCount + goodCount} out of ${total} — keep practicing!`;
+  } else {
+    trophy = '🌱'; title = 'Training Roar Ranger!'; stars = '⭐';
+    sub = `You practiced ${total} words! Every try makes you stronger!`;
+  }
+
+  document.getElementById('end-trophy').textContent = trophy;
+  document.getElementById('end-title').textContent = title;
+  document.getElementById('end-stars').textContent = stars;
+  document.getElementById('end-sub').textContent = sub;
+
+  spawnConfetti();
+}
+
+function restartGame() {
+  currentRound = 0; points = 0; results = [];
+  document.getElementById('points').textContent = '0';
+  document.getElementById('game-area').style.display = 'block';
+  document.getElementById('end-screen').className = 'end-screen';
+  loadRound();
+}
+
+function spawnConfetti() {
+  const colors = ['#FFD93D', '#FF6B6B', '#6BCB77', '#4D96FF', '#C77DFF', '#FF9A3C'];
+  for (let i = 0; i < 28; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = '-10px';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.transform = `rotate(${Math.random() * 360}deg)`;
+      el.style.animationDuration = (1.2 + Math.random() * 1) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }, i * 55);
+  }
+}
+
+loadRound();
+</script>
+</body>
+</html>
