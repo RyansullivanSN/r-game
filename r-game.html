@@ -132,10 +132,17 @@
   .face-result.visible { opacity: 1; pointer-events: auto; }
 
   .stars-display {
-    font-size: clamp(2.8rem, 14vw, 5rem);
-    letter-spacing: 8px;
-    line-height: 1;
+    display: flex; gap: 6px; justify-content: center; align-items: center;
     animation: pop .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .star {
+    font-size: clamp(2.4rem, 12vw, 4.2rem);
+    line-height: 1;
+    transition: opacity .3s, filter .3s;
+  }
+  .star.empty {
+    opacity: 0.22;
+    filter: grayscale(1);
   }
   @keyframes pop { from{transform:scale(.5);opacity:0} to{transform:scale(1);opacity:1} }
 
@@ -273,7 +280,11 @@
 
     <!-- face: result -->
     <div class="face-result" id="face-result">
-      <div class="stars-display" id="stars-display">⭐⭐⭐</div>
+      <div class="stars-display">
+        <span class="star" id="star1">⭐</span>
+        <span class="star" id="star2">⭐</span>
+        <span class="star" id="star3">⭐</span>
+      </div>
       <div class="result-label" id="result-label">AWESOME!</div>
       <div class="result-msg"   id="result-msg"></div>
       <div class="heard-text"   id="heard-text"></div>
@@ -437,13 +448,13 @@ function scoreR(transcript,word){
   const heard=t.includes(w)||t.includes(w.slice(0,-1))||lev(t,w)<=2;
   const ratio=wrc>0?Math.min(rc/wrc,1):0;
   const wsub=t.replace(/r/g,'w').includes(w.replace(/r/g,'w'))&&!t.includes(w);
-  if(wsub)             return{level:'try-again',stars:'⭐',     pass:false,score:10};
-  if(heard&&ratio>=.85)return{level:'great',    stars:'⭐⭐⭐',pass:true, score:100};
-  if(heard&&ratio>=.5) return{level:'good',     stars:'⭐⭐',  pass:true, score:60};
-  if(heard)            return{level:'good',     stars:'⭐⭐',  pass:true, score:50};
-  if(rc>=wrc&&rc>0)    return{level:'good',     stars:'⭐⭐',  pass:true, score:55};
-  if(rc>0)             return{level:'try-again',stars:'⭐',     pass:false,score:30};
-  return                     {level:'try-again',stars:'⭐',     pass:false,score:10};
+  if(wsub)             return{level:'try-again',earnedStars:1,pass:false,score:10};
+  if(heard&&ratio>=.85)return{level:'great',    earnedStars:3,pass:true, score:100};
+  if(heard&&ratio>=.5) return{level:'good',     earnedStars:2,pass:true, score:60};
+  if(heard)            return{level:'good',     earnedStars:2,pass:true, score:50};
+  if(rc>=wrc&&rc>0)    return{level:'good',     earnedStars:2,pass:true, score:55};
+  if(rc>0)             return{level:'try-again',earnedStars:1,pass:false,score:30};
+  return                     {level:'try-again',earnedStars:1,pass:false,score:10};
 }
 
 function lev(a,b){
@@ -484,7 +495,9 @@ function showResultFace(result, transcript){
   };
   const labels={great:'AWESOME!', good:'Nice Job!', 'try-again':'Try Again!'};
 
-  document.getElementById('stars-display').textContent = result.stars;
+  document.getElementById('star1').className = 'star';
+  document.getElementById('star2').className = result.earnedStars >= 2 ? 'star' : 'star empty';
+  document.getElementById('star3').className = result.earnedStars >= 3 ? 'star' : 'star empty';
   document.getElementById('result-label').textContent  = labels[result.level];
   document.getElementById('result-label').className    = `result-label ${result.level}`;
   document.getElementById('result-msg').textContent    = msgs[result.level][Math.floor(Math.random()*3)];
